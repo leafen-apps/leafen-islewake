@@ -1,0 +1,21 @@
+Required Notice: Copyright 2026 Leafen contributors (https://github.com/leafen-apps/leafen-islewake)
+
+This repository is under the PolyForm Shield License 1.0.0 (see LICENSE.md).
+For other terms, write to hello@leafen.org.
+
+worker/host.go, ui/leafen.js and ui/leafen-doc.js are copies of Leafen's app
+platform SDK (https://github.com/leafen-org/leafen, sdk/platform), Copyright 2026
+Leafen contributors, under the Apache License, Version 2.0 (see
+LICENSES/Apache-2.0.txt).
+
+ui/fonts holds the font Fredoka (https://github.com/hafontia/Fredoka), Copyright
+2016 The Fredoka Project Authors, under the SIL Open Font License 1.1 (see
+LICENSES/OFL-1.1-Fredoka.txt), cut to the letters that are needed.
+
+The pictures in ui/art and ui/icon.png were made with an image-making AI from
+written descriptions, for this game. All sounds are made by ui/sound.js as the
+game plays; there are no recordings.
+
+The built worker, workers/main.wasm, holds parts of Go's runtime and standard
+library (https://go.dev), Copyright 2009 The Go Authors, under the BSD 3-Clause
+License (see LICENSES/BSD-3-Clause-Go.txt).

@@ -1,0 +1,38 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>The app, tried here</title>
+<style>html, body { margin: 0; height: 100%; } iframe { display: block; width: 100%; height: 100%; border: 0; }</style>
+<iframe sandbox="allow-scripts"></iframe>
+<script>
+  // The page around the screen, as far as this app asks it anything.
+  const asked = new URLSearchParams(location.search);
+  const language = asked.get("language") ?? "en", person = asked.get("person") ?? "dana";
+  const dark = matchMedia("(prefers-color-scheme: dark)"), theme = asked.get("theme") ?? (dark.matches ? "dark" : "light");
+  const frame = document.querySelector("iframe");
+  const read = async (code) => { const file = await fetch(`./ui/locales/${code}.json`); return file.ok ? file.json() : undefined; };
+  const name = (key) => `${person}:${key}`;
+  const answers = {
+    async action({ action, input }) {
+      if (window.cut) return { ok: false, error: "unreachable", message: "The server can't be reached." };
+      const answer = await fetch("./run", { method: "POST", body: JSON.stringify({ action, input, person }) });
+      return answer.json();
+    },
+    async words({ language: other = language }) {
+      const words = await read(other);
+      return { ok: true, language: words ? other : "en", dir: words && ["ar", "he", "fa", "ur"].includes(other) ? "rtl" : "ltr", words: words ?? {}, english: await read("en") };
+    },
+    remember({ key, text }) { localStorage.setItem(name(key), text); return { ok: true, kept: true }; },
+    recall({ key }) { return { ok: true, text: localStorage.getItem(name(key)) ?? undefined }; },
+    forget({ key }) { localStorage.removeItem(name(key)); return { ok: true }; },
+  };
+  addEventListener("message", async ({ source, data }) => {
+    if (source !== frame.contentWindow) return;
+    if (data.leafen === "hello") return source.postMessage({ leafen: "context", place: "app", language, theme, can: { rooms: true, invite: true } }, "*");
+    const answer = answers[data.leafen];
+    if (answer) source.postMessage({ leafen: "result", id: data.id, ...await answer(data) }, "*");
+  });
+  // The screen is given the options too, for those it has of its own.
+  frame.src = `./ui/index.html${location.search}`;
+</script>

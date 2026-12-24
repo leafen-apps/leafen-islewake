@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Islewake</title>
+<link rel="stylesheet" href="./style.css">
+<body data-state="loading">
+<svg hidden width="0" height="0" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 17.5c1.7 0 1.7 1.3 3.4 1.3s1.7-1.3 3.4-1.3 1.7 1.3 3.4 1.3 1.7-1.3 3.4-1.3 1.7 1.3 3.4 1.3"/><path d="M5.5 14.5C7 10.6 9.700 9 12.500 9s5.200 1.700 6.500 5.500"/><path d="M12.300 9c0-2.400-.3-4-.9-5.300 2 .1 3.400.8 4.300 2.300M11.400 3.700C9.700 3.500 8.300 4.100 7.400 5.500"/></symbol>
+  <symbol id="i-sound-on" viewBox="0 0 24 24"><path d="M4 9.700v4.600h3.300l4.700 3.900V5.800L7.300 9.700z" fill="currentColor"/><path d="M15.300 9.200c1.300 1.600 1.300 4 0 5.600M18 6.700c2.700 3 2.700 7.600 0 10.600"/></symbol>
+  <symbol id="i-sound-off" viewBox="0 0 24 24"><path d="M4 9.700v4.600h3.300l4.700 3.900V5.800L7.300 9.700z" fill="currentColor"/><path d="m16 9.700 4.600 4.600m0-4.600L16 14.300"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><path d="M8.300 9c.2-2.300 1.700-3.700 3.900-3.700s3.700 1.300 3.700 3.200c0 2.600-3.700 2.800-3.700 5.600"/><circle cx="12.200" cy="18.200" r=".7" fill="currentColor"/></symbol>
+  <symbol id="i-records" viewBox="0 0 24 24"><path d="M5.500 19v-6.500M12 19V5.500M18.500 19V9.500" stroke-width="3.600"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6.500 6.500 11 11m0-11-11 11"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M4.500 12h14m-5.500-5.500 5.500 5.500-5.500 5.500"/></symbol>
+</svg>
+
+<canvas id="sky" aria-hidden="true"></canvas>
+<canvas id="water" aria-hidden="true"></canvas>
+<aside id="side" class="stone" hidden><h2 data-say="week.title"></h2><ol class="ranking" id="side-top"></ol><p id="side-note"></p></aside>
+<canvas id="top" aria-hidden="true"></canvas>
+<div id="dim" aria-hidden="true"></div>
+
+<main id="home" data-for="home">
+  <header>
+    <h1 data-say="title">Islewake</h1>
+    <div class="buttons">
+      <button class="round sound" type="button"><svg><use href="#i-sound-off"/></svg></button>
+      <button class="round" id="how-open" type="button" data-say-label="how.title" hidden><svg><use href="#i-help"/></svg></button>
+      <button class="round" id="records-open" type="button" data-say-label="records.title" hidden><svg><use href="#i-records"/></svg></button>
+    </div>
+  </header>
+  <p id="line" data-say="line"></p>
+  <div id="hero"></div>
+  <div id="begin">
+    <p id="teaser" hidden><canvas></canvas><span></span></p>
+    <div class="row"><button class="big" id="start" type="button"></button><button class="small" id="anew" type="button" hidden></button></div>
+    <button class="text" id="skip" type="button" data-say="skip" hidden></button>
+    <p id="home-note" role="status"></p>
+  </div>
+  <section id="daily" class="stone" hidden>
+    <button class="cover" id="daily-open" type="button"></button>
+    <div class="top"><div><h2 data-say="daily.title"></h2><p id="daily-state"></p></div><div id="daily-sky"></div></div>
+    <button class="outline" id="daily-go" type="button"></button>
+    <button class="text" id="daily-old" type="button" hidden></button>
+    <ol id="week-isles"></ol>
+    <p id="daily-first"></p>
+  </section>
+  <section id="week" class="stone" hidden>
+    <button class="cover" id="week-open" type="button"></button>
+    <h2 data-say="week.title"></h2><p id="week-line"></p><ol class="ranking" id="week-top"></ol>
+  </section>
+</main>
+
+<div id="play" data-for="play">
+  <div id="bar">
+    <button class="round" id="leave" type="button" data-say-label="home"><svg><use href="#i-home"/></svg></button>
+    <div id="points"><output id="score">0</output><span id="best" hidden></span></div>
+    <button class="round sound" type="button"><svg><use href="#i-sound-off"/></svg></button>
+  </div>
+  <div id="coming">
+    <div class="pebble" id="next-boat" hidden><canvas></canvas><b></b></div>
+    <div class="pebble" id="weather" hidden><canvas></canvas><canvas hidden></canvas><span></span><b></b></div>
+  </div>
+  <div id="board" role="application" tabindex="-1"></div>
+  <div id="under">
+    <div id="largest"><canvas></canvas><span id="largest-name"></span><svg><use href="#i-next"/></svg><canvas></canvas></div>
+    <p id="hint" role="status"></p>
+  </div>
+  <p id="net" role="status"></p>
+</div>
+<div id="found" aria-live="polite"><canvas></canvas><b></b></div>
+
+<section id="end" class="stone card" data-for="end" role="dialog" aria-labelledby="end-why">
+  <h2 id="end-why"></h2><div id="end-why-more"><p id="end-more"></p><div id="end-short" hidden></div></div>
+  <div id="end-main"><canvas id="end-isle"></canvas><div><p id="end-kind"></p><output id="end-score">0</output><p id="end-best"></p><div id="end-bar" hidden><i></i></div></div></div>
+  <p id="end-boats"></p><p id="end-next" hidden><canvas></canvas><span></span></p>
+  <ol id="end-week" class="week-isles" hidden></ol>
+  <div class="row"><button class="big" id="again" type="button"></button><button class="small" id="end-home" type="button" data-say="home"></button></div>
+</section>
+
+<div class="shade" id="sheet-shade" hidden></div>
+<section id="records" class="stone sheet" role="dialog" aria-labelledby="records-title" hidden>
+  <header><h2 id="records-title" data-say="records.title"></h2><button class="round close" type="button" data-say-label="close"><svg><use href="#i-close"/></svg></button></header>
+  <div class="tabs" role="tablist"><button role="tab" type="button" data-tab="today" data-say="records.today"></button><button role="tab" type="button" data-tab="week" data-say="records.week"></button><button role="tab" type="button" data-tab="me" data-say="records.me"></button></div>
+  <div class="scroll">
+    <div data-panel="today"><p class="note" id="today-note"></p><ol class="ranking" id="today-list"></ol><p class="note" id="yesterday"></p></div>
+    <div data-panel="week"><p class="note" id="week-note"></p><ol class="ranking" id="week-list"></ol></div>
+    <div data-panel="me">
+      <dl id="facts"></dl><h3 data-say="records.last"></h3><ol id="last"></ol><p class="note" id="median"></p>
+      <h3 data-say="records.isles"></h3><ol id="book"></ol>
+      <label class="check"><input type="checkbox" id="nameless"><span data-say="records.nameless"></span></label>
+      <button class="small" id="clear" type="button"></button>
+    </div>
+  </div>
+</section>
+<section id="how" class="stone sheet" role="dialog" aria-labelledby="how-title" hidden>
+  <header><h2 id="how-title" data-say="how.title"></h2><button class="round close" type="button" data-say-label="close"><svg><use href="#i-close"/></svg></button></header>
+  <div class="scroll"><ul id="how-list"></ul><div class="row wrap"><button class="small" id="how-all" type="button" data-say="how.all"></button><button class="small" id="relearn" type="button"></button></div></div>
+</section>
+<section id="elsewhere" class="stone card middle" role="dialog" hidden><h2 data-say="elsewhere.title"></h2><p data-say="elsewhere.more"></p><button class="big" id="here" type="button" data-say="elsewhere.here"></button></section>
+<section id="choose" class="stone card middle" role="dialog" hidden><h2 data-say="choose.title"></h2><p data-say="choose.more"></p><div class="row" id="choices"></div></section>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

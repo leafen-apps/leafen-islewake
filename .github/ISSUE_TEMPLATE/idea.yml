@@ -1,0 +1,13 @@
+name: An idea
+description: One idea in each, so that others can add their vote
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: When would it help?
