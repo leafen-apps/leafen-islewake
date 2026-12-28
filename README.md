@@ -66,6 +66,14 @@ Islewake has only just set out, and we'd love to shape it with the people who pl
 
 One thing in each post, please, so that others can add their vote. We read every one, and the next version starts from there. Thank you for playing.
 
+## Contributing
+
+A pull request comes under the [Leafen Individual Contributor License Agreement](https://github.com/leafen-org/leafen/blob/main/CLA.md), as every contribution to Leafen does. You keep the copyright in your work and give Leafen a license to it. That lets Leafen release it under another open source license, under a commercial license given in a contract, and in its own app store editions, but never only under a source-available or closed license. You accept it once, with your GitHub account, by posting a comment on your pull request that holds only this sentence:
+
+```text
+I have read the CLA Document and I hereby sign the CLA
+```
+
 ## License
 
-Free to play and to run, at home or in a company, and the source is here to read and change for yourself. What it doesn't allow is making a competing product with it: [PolyForm Shield 1.0.0](LICENSE.md). For other terms, write to hello@leafen.org. For working on the code, see [AGENTS.md](AGENTS.md).
+Free and open source, under the GNU Affero General Public License, version 3 only ([AGPL-3.0-only](LICENSE)). Play it, run it at home or in a company, change it and share it. What you pass on, or change and let others use over a network, comes with its source under the same license. The parts from elsewhere keep their own licenses, which [NOTICE](NOTICE) lists. For other terms, write to hello@leafen.org. For working on the code, see [AGENTS.md](AGENTS.md).
